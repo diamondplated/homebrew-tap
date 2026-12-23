@@ -1,6 +1,6 @@
 cask "mac-tools" do
-  version "1.6.0"
-  sha256 "7b13958c93b3a1ad1548a1dcb745ce774770d1f90bbfd6ee4a297ac5f1dad51d"
+  version "1.7.0"
+  sha256 "859b79c8be6b183855e0d9d344809cbf15bc0023d8649cbef1f5ca02687d1213"
 
   url "https://github.com/diamondplated/mac-tools-releases/releases/download/v#{version}/Mac-Tools-#{version}.zip",
       verified: "github.com/diamondplated/mac-tools-releases/"
@@ -10,7 +10,7 @@ cask "mac-tools" do
   end
 
   name "Mac Tools"
-  desc "Installs, updates and configures DockPeek, ScreenWren, ScrollSplit and LinkRoutes"
+  desc "Installs, updates and configures DockPeek, ScreenWren, Sift and six more apps"
   homepage "https://github.com/diamondplated/mac-tools-releases"
 
   # Sparkle updates the app in place, so brew upgrade leaves it alone.
@@ -30,22 +30,11 @@ cask "mac-tools" do
   ]
 
   caveats <<~EOS
-    Mac Tools is signed with a local certificate, not notarized — this project
-    has no Apple Developer ID — and Homebrew 6 always applies macOS's
-    quarantine attribute with no opt-out. So macOS WILL block the first launch.
+    Mac Tools is signed with an Apple Developer ID and notarized, so it opens
+    without a trip to System Settings.
 
-    Approve it once, either way:
-
-      • Open it, then go to System Settings → Privacy & Security and click
-        "Open Anyway", or
-      • Remove the attribute yourself, if you trust this build:
-          xattr -dr com.apple.quarantine "/Applications/Mac Tools.app"
-
-    That second one disables a macOS security check for this app. It is your
-    call to make deliberately, which is why it is not done for you here.
-
-    Mac Tools installs DockPeek, ScreenWren, ScrollSplit and LinkRoutes from
-    inside the app; each asks for its own permissions on first launch.
-    ScreenWren needs macOS 26 or later.
+    It installs DockPeek, ScreenWren, ScrollSplit, LinkRoutes, StayLit, MixBar,
+    RightHere, Latent and Sift from inside the app; each asks for its own
+    permissions on first launch. ScreenWren needs macOS 26 or later.
   EOS
 end

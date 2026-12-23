@@ -10,7 +10,7 @@ brew tap diamondplated/tap
 
 | Cask | What it is | Requires |
 |---|---|---|
-| [`mac-tools`](https://github.com/diamondplated/mac-tools-releases) | One app that installs, updates and configures DockPeek, ScreenWren, ScrollSplit and LinkRoutes | macOS 14+ (ScreenWren 26+) |
+| [`mac-tools`](https://github.com/diamondplated/mac-tools-releases) | One app that installs, updates and configures DockPeek, ScreenWren, ScrollSplit, LinkRoutes, StayLit, MixBar, RightHere, Latent and Sift | macOS 14+ (ScreenWren 26+) |
 | [`latent`](https://github.com/diamondplated/mac-apps/tree/main/Latent) | Folder-first photo viewer with a local AI enhancement pipeline | macOS 14+, Apple silicon |
 | [`sift`](https://github.com/diamondplated/mac-apps/tree/main/Sift) | Drop a data file in, explore it instantly — DuckDB reads it in place | macOS 14+, Apple silicon |
 
@@ -29,10 +29,12 @@ brew uninstall --cask screenwren && brew install --cask diamondplated/tap/mac-to
 
 Mac Tools updates itself through Sparkle, so `brew upgrade` leaves it alone once installed.
 
-## Read this before you install: macOS will block the first launch
+## Read this before you install Latent or Sift: macOS will block the first launch
 
-These apps are **ad-hoc signed, not notarized.** Notarizing requires an Apple Developer Program
-membership, which these projects don't have.
+**Mac Tools is signed with an Apple Developer ID and notarized** (from 1.7.0), so it opens normally.
+It also includes notarized copies of Latent and Sift.
+
+The standalone `latent` and `sift` casks are older builds that are **ad-hoc signed, not notarized.**
 
 Homebrew 6 applies macOS's quarantine attribute to every cask and **removed the `--no-quarantine`
 opt-out**, so there is no flag that avoids this. After installing, the first launch will be refused
@@ -42,13 +44,13 @@ by Gatekeeper. Approve it once, whichever way you prefer:
   remembers the decision.
 - **Or strip the attribute yourself**, if you trust the build:
   ```sh
-  xattr -dr com.apple.quarantine "/Applications/Mac Tools.app"
+  xattr -dr com.apple.quarantine /Applications/Latent.app
   ```
 
 The second option disables a macOS security check for that app. That's a real decision, and it's
 yours — which is why these casks don't do it silently in a `postflight` block.
 
-If you'd rather not make that decision at all, build from source. All of these apps live in
+If you'd rather not make that decision at all, install Mac Tools and get them from there, or build from source. All of these apps live in
 [diamondplated/mac-apps](https://github.com/diamondplated/mac-apps); the full suite needs macOS 26+
 and Swift 6.2+:
 
@@ -58,7 +60,7 @@ git clone https://github.com/diamondplated/mac-apps && cd mac-apps && ./build-ap
 
 ## What the tap is still good for
 
-Even with the Gatekeeper step, the cask gets you versioned installs, `brew upgrade`, and a clean
+Even where the Gatekeeper step applies, a cask gets you versioned installs, `brew upgrade`, and a clean
 `brew uninstall --zap` that removes preferences and saved state too.
 
 ## Upgrades
